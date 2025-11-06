@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mi Aplicación Flask{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        header {
+            background-color: #0d6efd;
+            color: white;
+            padding: 1rem;
+        }
+        main {
+            flex: 1;
+            padding: 2rem;
+        }
+        footer {
+            background-color: #f1f1f1;
+            text-align: center;
+            padding: 1rem;
+            color: #666;
+        }
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        .error-page {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .error-page h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        .error-page p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>Mi Aplicación Flask</h1>
+    </div>
+</header>
+
+<main class="container">
+    {% block content %}
+    <!-- Contenido de cada página -->
+    {% endblock %}
+</main>
+
+<footer>
+    &copy; {{ config.SITE_NAME or "Mi Aplicación Flask" }} - {{ year|default(2025) }}
+</footer>
+
+<script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>
